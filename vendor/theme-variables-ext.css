@@ -1,0 +1,110 @@
+/* ============================================================
+ * 语义色板扩展（融合版新增）
+ * 目的：真实主题包 theme-variables.css 只提供 --color-primary-* 与
+ *       --ant-color-* 体系，缺少 oula 审美层依赖的 10 级编号语义色板。
+ *       本文件补齐 secondary / success / warning / error 的 1~10 级，
+ *       以及若干辅助色系，供 stat-card 四色、涨跌标签、图表主题使用。
+ * 引入顺序：必须在 theme-variables.css 之后引入（同名变量以本文件不覆盖为原则）。
+ * 来源：@nfjj 欧拉设计规范 v4.0（与 oula design-tokens.css 对齐）
+ * ============================================================ */
+
+:root {
+  /* Secondary Blue 色系 (10级，seed=#296CD1) */
+  --color-secondary-1: #f0f8ff;
+  --color-secondary-2: #d6ecff;
+  --color-secondary-3: #a8d0f7;
+  --color-secondary-4: #7aafeb;
+  --color-secondary-5: #508dde;
+  --color-secondary-6: #296cd1;
+  --color-secondary-7: #1a4fab;
+  --color-secondary-8: #0d3585;
+  --color-secondary-9: #05205e;
+  --color-secondary-10: #021138;
+
+  /* Success 色系 (10级，seed=#00B99A) */
+  --color-success-1: #e1faf2;
+  --color-success-2: #98edd4;
+  --color-success-3: #6ce0c1;
+  --color-success-4: #44d4b2;
+  --color-success-5: #20c7a5;
+  --color-success-6: #00b99a;
+  --color-success-7: #009480;
+  --color-success-8: #006e63;
+  --color-success-9: #004743;
+  --color-success-10: #002120;
+
+  /* Warning 色系 (10级，seed=#F77224) */
+  --color-warning-1: #fff8f0;
+  --color-warning-2: #ffe4c9;
+  --color-warning-3: #ffcda1;
+  --color-warning-4: #ffb278;
+  --color-warning-5: #ff954f;
+  --color-warning-6: #f77224;
+  --color-warning-7: #d15415;
+  --color-warning-8: #ab3909;
+  --color-warning-9: #852300;
+  --color-warning-10: #5e1600;
+
+  /* Error 色系 (10级，seed=#F54940) */
+  --color-error-1: #fff3f0;
+  --color-error-2: #ffeae6;
+  --color-error-3: #ffc7bd;
+  --color-error-4: #ffa094;
+  --color-error-5: #ff776b;
+  --color-error-6: #f54940;
+  --color-error-7: #cf2e2b;
+  --color-error-8: #a81b1d;
+  --color-error-9: #820e14;
+  --color-error-10: #5c0910;
+
+  /* 辅助色系（Antd 标准 7 级，用于多序列图表/标签扩展） */
+  --color-cyan-1: #e6fffb;
+  --color-cyan-6: #13c2c2;
+  --color-cyan-7: #08979c;
+  --color-purple-1: #f9f0ff;
+  --color-purple-6: #722ed1;
+  --color-purple-7: #531dab;
+  --color-magenta-1: #fff0f6;
+  --color-magenta-6: #eb2f96;
+  --color-magenta-7: #c41d7f;
+
+  /* Gold 色系 (7级，Antd标准，seed=#FAAD14) */
+  --color-gold-1: #fffbe6;
+  --color-gold-2: #fff1b8;
+  --color-gold-3: #ffe58f;
+  --color-gold-4: #ffd666;
+  --color-gold-5: #ffc53d;
+  --color-gold-6: #faad14;
+  --color-gold-7: #d48806;
+
+  /* 悬浮背景（部分组件引用） */
+  --color-bg-hover: #0d3585;
+
+  /* ============================================================
+   * 图表色板扩展（从旧版 design-tokens.css 迁移）
+   * ============================================================ */
+
+  /* 面性色板 - 面积图/气泡等填充色 (token: 面性(Light)/1~10 85%) */
+  --color-chart-surface-1: #4193e5;
+  --color-chart-surface-2: #e86e6e;
+  --color-chart-surface-3: #ffe3ab;
+  --color-chart-surface-4: #4a6d9c;
+  --color-chart-surface-5: #36cbcb;
+  --color-chart-surface-6: #ff9e49;
+  --color-chart-surface-7: #626cea;
+  --color-chart-surface-8: #ffd2e8;
+  --color-chart-surface-9: #ae66e9;
+  --color-chart-surface-10: #99acc5;
+
+  /* 渐变面积色板 - 面积图渐变填充 (token: 渐变面积/1~10) */
+  --color-chart-gradient-1: linear-gradient(180deg, rgba(32, 128, 224, 0.4) 0%, rgba(32, 128, 224, 0.16) 100%);
+  --color-chart-gradient-2: linear-gradient(180deg, rgba(228, 85, 85, 0.4) 0%, rgba(228, 85, 85, 0.16) 99%);
+  --color-chart-gradient-3: linear-gradient(180deg, rgba(255, 185, 46, 0.4) 0%, rgba(255, 185, 46, 0.16) 100%);
+  --color-chart-gradient-4: linear-gradient(180deg, rgba(42, 84, 139, 0.4) 0%, rgba(42, 84, 139, 0.16) 100%);
+  --color-chart-gradient-5: linear-gradient(180deg, rgba(19, 194, 194, 0.4) 0%, rgba(19, 194, 194, 0.16) 100%);
+  --color-chart-gradient-6: linear-gradient(180deg, rgba(255, 141, 41, 0.4) 0%, rgba(255, 141, 41, 0.16) 100%);
+  --color-chart-gradient-7: linear-gradient(180deg, rgba(71, 82, 230, 0.4) 0%, rgba(71, 82, 230, 0.16) 100%);
+  --color-chart-gradient-8: linear-gradient(180deg, rgba(255, 143, 199, 0.4) 0%, rgba(255, 143, 199, 0.16) 100%);
+  --color-chart-gradient-9: linear-gradient(180deg, rgba(160, 75, 229, 0.4) 0%, rgba(160, 75, 229, 0.16) 100%);
+  --color-chart-gradient-10: linear-gradient(180deg, rgba(135, 158, 187, 0.4) 0%, rgba(135, 158, 187, 0.16) 100%);
+}

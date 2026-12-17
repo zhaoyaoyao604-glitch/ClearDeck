@@ -1,0 +1,264 @@
+/* 自动生成，请勿手动修改 */
+/* 来源: @nfjj/theme-base/src/styles/variables.less */
+
+:root {
+  /* 主色系 (Gold) */
+  --color-primary-1: #fffae6;
+  --color-primary-2: #ffeeb5;
+  --color-primary-3: #fcde8b;
+  --color-primary-4: #f0c45d;
+  --color-primary-5: #e3a934;
+  --color-primary-6: #d68e10;
+  --color-primary-7: #b06b04;
+  --color-primary-8: #8a4e00;
+  --color-primary-9: #703f00;
+  --color-primary-10: #703f00;
+
+  /* Antd 原生主色覆盖 */
+  --ant-color-primary: #d68e10;
+  --ant-color-primary-hover: #e3a934;
+  --ant-color-primary-active: #b06b04;
+  --ant-color-primary-border: #f0c45d;
+  --ant-color-primary-border-hover: #f5d78a;
+  --ant-color-primary-bg: #fffae6;
+  --ant-color-primary-bg-hover: #fff3cc;
+  --ant-color-primary-text: #8a4e00;
+  --ant-color-primary-text-hover: #a66a00;
+  --ant-color-primary-text-active: #703f00;
+
+  /* Antd 原生成功色覆盖 */
+  --ant-color-success: #00b99a;
+  --ant-color-success-hover: #20c7a5;
+  --ant-color-success-active: #009480;
+  --ant-color-success-border: #44d4b2;
+  --ant-color-success-bg: #e1faf2;
+  --ant-color-success-text: #006E63;
+
+  /* Antd 原生警告色覆盖 */
+  --ant-color-warning: #f77224;
+  --ant-color-warning-hover: #ff954f;
+  --ant-color-warning-active: #d15415;
+  --ant-color-warning-border: #ffb278;
+  --ant-color-warning-bg: #fff8f0;
+  --ant-color-warning-text: #AB3909;
+
+  /* Antd 原生错误色覆盖 */
+  --ant-color-error: #f54940;
+  --ant-color-error-hover: #ff776b;
+  --ant-color-error-active: #cf2e2b;
+  --ant-color-error-border: #ffa094;
+  --ant-color-error-bg: #fff3f0;
+  --ant-color-error-text: #A81B1D;
+
+  /* Antd 原生信息色覆盖 */
+  --ant-color-info: #296CD1;
+  --ant-color-info-hover: #518CDE;
+  --ant-color-info-active: #1A4FAB;
+  --ant-color-info-border: #79AFEB;
+  --ant-color-info-bg: #EFF8FF;
+  --ant-color-info-text: #0D3585;
+
+  /* Antd 原生文本/边框/填充/背景色覆盖 */
+  --ant-color-text: #262626;
+  --ant-color-text-secondary: #595959;
+  --ant-color-text-tertiary: #8c8c8c;
+  --ant-color-text-quaternary: #bfbfbf;
+  --ant-color-border: #d9d9d9;
+  --ant-color-border-secondary: #e5e5e5;
+  --ant-color-fill: rgba(0, 0, 0, 0.15);
+  --ant-color-fill-secondary: rgba(0, 0, 0, 0.06);
+  --ant-color-fill-tertiary: rgba(0, 0, 0, 0.04);
+  --ant-color-fill-quaternary: rgba(0, 0, 0, 0.02);
+  --ant-color-bg-container: #ffffff;
+  --ant-color-bg-elevated: #fafafa;
+  --ant-color-bg-layout: #fafafa;
+  --ant-color-bg-spotlight: #ffffff;
+
+  /* 中性色 */
+  --neutral-dark: #262626;
+  --neutral-mid: #595959;
+  --neutral-light: #8c8c8c;
+  --neutral-border: #d9d9d9;
+  --neutral-border-light: #e5e5e5;
+  --neutral-border-lighter: #f0f0f0;
+  --neutral-bg-light: #f5f5f5;
+  --neutral-bg-lighter: #fafafa;
+  --neutral-white: #ffffff;
+
+  /* 语义文本/边框/背景 */
+  --color-text-strong: #262626;
+  --color-text: #595959;
+  --color-text-muted: #8c8c8c;
+  --color-border: #d9d9d9;
+  --color-border-soft: #e5e5e5;
+  --color-bg-page: #fafafa;
+  --color-bg-card: #ffffff;
+  --color-bg-muted: #f5f5f5;
+
+  /* 金融语义色 */
+  --color-rise: #f54940;
+  --color-fall: #00b99a;
+
+  /* 间距系统 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-4xl: 48px;
+  --grid-gutter: 16px;
+
+  /* 圆角系统 */
+  --radius-button: 4px;
+  --radius-inner: 4px;
+  --radius-card: 8px;
+  --radius-modal: 8px;
+
+  /* 阴影系统 */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-light: 0 1px 12px rgba(34, 34, 34, 0.15);
+  --shadow-medium: 0 6px 16px rgba(0, 0, 0, 0.08);
+  --shadow-heavy: 0 9px 28px rgba(0, 0, 0, 0.05);
+
+  /* 布局常量 */
+  --header-height: 64px;
+  --tabs-height: 36px;
+  --sider-width: 176px;
+  --content-padding: 24px;
+
+  /* 按钮 */
+  --btn-height-sm: 24px;
+  --btn-height-md: 32px;
+  --btn-height-lg: 40px;
+  --btn-primary-text: #703f00;
+  --btn-primary-shadow: 0 2px 8px rgba(240, 196, 93, 0.3);
+
+  /* 渐变按钮 */
+  --gradient-start: #F9DF9C;
+  --gradient-end: #EBC07B;
+  --gradient-start-hover: #FAE7B9;
+  --gradient-end-hover: #F1D3A2;
+  --gradient-start-active: #DAC288;
+  --gradient-end-active: #CEA86C;
+  --gradient-start-disabled: #FCF0D2;
+  --gradient-end-disabled: #F5E2C3;
+  --bg-btn-primary: linear-gradient(135deg, #F9DF9C, #EBC07B);
+  --bg-btn-primary-hover: linear-gradient(135deg, #FAE7B9, #F1D3A2);
+  --bg-btn-primary-active: linear-gradient(135deg, #DAC288, #CEA86C);
+  --bg-btn-primary-disabled: linear-gradient(135deg, #FCF0D2, #F5E2C3);
+  --gradient-primary-1: linear-gradient(135deg, #F9DF9C, #EBC07B);
+  --gradient-primary-2: linear-gradient(135deg, #FAE7B9, #F1D3A2);
+  --gradient-primary-3: linear-gradient(135deg, #DAC288, #CEA86C);
+  --gradient-primary-4: linear-gradient(135deg, #FCF0D2, #F5E2C3);
+
+  /* 输入框 */
+  --input-height-sm: 24px;
+  --input-height-md: 32px;
+  --input-height-lg: 40px;
+  --input-border-color: #d9d9d9;
+  --input-hover-bg: #f0f0f0;
+  --input-focus-border: #fcde8b;
+  --input-disabled-bg: #f5f5f5;
+  --input-error-border: #ffc7bd;
+
+  /* 页签 Tabs */
+  --tabs-item-height-lg: 48px;
+  --tabs-item-height-md: 40px;
+  --tabs-item-height-sm: 32px;
+  --tabs-font-lg: 16px;
+  --tabs-font-md: 14px;
+  --tabs-item-padding-x: 16px;
+  --tabs-item-gap: 32px;
+  --tabs-indicator-height: 3px;
+  --tabs-indicator-color: #d68e10;
+  --tabs-indicator-radius: 999px;
+  --tabs-active-color: #262626;
+  --tabs-default-color: #595959;
+  --tabs-hover-color: #262626;
+  --tabs-disabled-color: #bfbfbf;
+  --tabs-hover-bg: #fafafa;
+  --tabs-active-bg: #f5f5f5;
+  --tabs-border-color: #f0f0f0;
+  --tabs-badge-active-bg: #fffae6;
+  --tabs-badge-active-color: #d68e10;
+  --tabs-badge-default-bg: rgba(0, 0, 0, 0.10);
+  --tabs-badge-default-color: #262626;
+
+  /* 标签 Tag */
+  --tag-height: 20px;
+  --tag-radius: 56px;
+  --tag-font-size: 12px;
+  --tag-line-height: 18px;
+  --tag-default-border: rgba(0, 0, 0, 0.15);
+  --tag-default-text: #595959;
+  --tag-default-bg: rgba(0, 0, 0, 0.06);
+  --tag-success-border: #00b99a;
+  --tag-success-text: #00b99a;
+  --tag-success-bg: #e1faf2;
+  --tag-error-border: #f54940;
+  --tag-error-text: #f54940;
+  --tag-error-bg: #fff3f0;
+  --tag-warning-border: #f77224;
+  --tag-warning-text: #f77224;
+  --tag-warning-bg: #fff8f0;
+  --tag-blue-border: #296CD1;
+  --tag-blue-text: #296CD1;
+  --tag-blue-bg: #EFF8FF;
+
+  /* 步骤条 Steps */
+  --steps-process-icon-bg: linear-gradient(135deg, #F9DF9C, #EBC07B);
+  --steps-process-icon-text: #8a4e00;
+  --steps-finish-icon-bg: #fffae6;
+  --steps-finish-icon-color: #8a4e00;
+  --steps-finish-tail-color: linear-gradient(135deg, #F9DF9C, #EBC07B);
+  --steps-wait-icon-border: #bfbfbf;
+  --steps-wait-icon-text: #bfbfbf;
+  --steps-wait-tail-color: #d9d9d9;
+  --steps-icon-size: 32px;
+  --steps-icon-size-sm: 24px;
+
+  /* 开关 Switch */
+  --switch-on-bg: linear-gradient(135deg, #F9DF9C, #EBC07B);
+  --switch-off-bg: rgba(0, 0, 0, 0.25);
+  --switch-on-thumb: #ffffff;
+  --switch-on-icon-color: #633500;
+  --switch-disabled-on-bg: linear-gradient(135deg, #FCF0D2, #F5E2C3);
+  --switch-disabled-off-bg: #e5e5e5;
+  --switch-height: 22px;
+  --switch-min-width: 40px;
+  --switch-thumb-size: 18px;
+  --switch-sm-height: 16px;
+  --switch-sm-min-width: 28px;
+  --switch-sm-thumb-size: 12px;
+
+  /* 图表色板 - 线性 */
+  --color-chart-linear-1: #2080e0;
+  --color-chart-linear-2: #e45555;
+  --color-chart-linear-3: #ffb92e;
+  --color-chart-linear-4: #2a548b;
+  --color-chart-linear-5: #13c2c2;
+  --color-chart-linear-6: #ff8d29;
+  --color-chart-linear-7: #4752e6;
+  --color-chart-linear-8: #ff8fc7;
+  --color-chart-linear-9: #a04be5;
+  --color-chart-linear-10: #879ebb;
+  /* 图表色板 - 面性 */
+  --color-chart-surface-1: #4193e5;
+  --color-chart-surface-2: #e86e6e;
+  --color-chart-surface-3: #ffe3ab;
+  --color-chart-surface-4: #4a6d9c;
+  --color-chart-surface-5: #36cbcb;
+  --color-chart-surface-6: #ff9e49;
+  --color-chart-surface-7: #626cea;
+  --color-chart-surface-8: #ffd2e8;
+  --color-chart-surface-9: #ae66e9;
+  --color-chart-surface-10: #99acc5;
+  /* 中性图表色 */
+  --color-chart-title: #262626;
+  --color-chart-label: #595959;
+  --color-chart-axis: rgba(0, 0, 0, 0.45);
+  --color-chart-grid: rgba(0, 0, 0, 0.15);
+}

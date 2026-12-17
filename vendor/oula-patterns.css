@@ -1,0 +1,360 @@
+/* ============================================================
+ * oula 审美层（融合版新增）—— 页面模式级样式
+ * 移植自 oula-vibe-coding 的 page-styles + SKILL 内联审美规则。
+ * 只包含"页面结构级" class（stat-card / 等高布局 / 涨跌标签 / 入场动画），
+ * 不改任何 .ant-* 组件内部样式（组件复写交给真实包 theme-override.css）。
+ * 引入顺序：在 theme-override.css 之后引入。
+ * ============================================================ */
+
+/* ── 页面容器（居中约束 + 撑满视口） ── */
+.oula-page-container {
+  min-height: 100vh;
+  background: var(--color-bg-page);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── 页面头部（标题 + 描述 + 主操作区） ── */
+.oula-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.oula-page-header__left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 680px;
+}
+
+.oula-page-header__left .ant-typography {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  line-height: 32px;
+}
+
+.oula-page-header__actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+/* ── 统计卡片（KPI）：左上角径向光晕 + 同色 inset 描边 ── */
+.stat-card--primary,
+.stat-card--success,
+.stat-card--blue,
+.stat-card--rise,
+.stat-card--warning,
+.stat-card--up,
+.stat-card--down {
+  border: none !important;
+}
+
+.stat-card--primary {
+  background: radial-gradient(circle at 0% 0%, rgba(252, 222, 139, 0.2) 0%, rgba(255, 250, 230, 0.05) 30%, transparent 55%), #fff !important;
+  box-shadow: inset 1px 1px 0 0 rgba(240, 196, 93, 0.3), inset -1px -1px 0 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+.stat-card--success {
+  background: radial-gradient(circle at 0% 0%, rgba(108, 224, 193, 0.18) 0%, rgba(225, 250, 242, 0.04) 30%, transparent 55%), #fff !important;
+  box-shadow: inset 1px 1px 0 0 rgba(0, 185, 154, 0.25), inset -1px -1px 0 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+.stat-card--blue {
+  background: radial-gradient(circle at 0% 0%, rgba(120, 175, 235, 0.18) 0%, rgba(240, 248, 255, 0.04) 30%, transparent 55%), #fff !important;
+  box-shadow: inset 1px 1px 0 0 rgba(41, 108, 209, 0.25), inset -1px -1px 0 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+.stat-card--rise {
+  background: radial-gradient(circle at 0% 0%, rgba(255, 167, 148, 0.18) 0%, rgba(255, 243, 240, 0.04) 30%, transparent 55%), #fff !important;
+  box-shadow: inset 1px 1px 0 0 rgba(245, 73, 64, 0.25), inset -1px -1px 0 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 色板顺序取色：第 4 档 橙（warning） */
+.stat-card--warning {
+  background: radial-gradient(circle at 0% 0%, rgba(255, 149, 79, 0.18) 0%, rgba(255, 248, 240, 0.04) 30%, transparent 55%), #fff !important;
+  box-shadow: inset 1px 1px 0 0 rgba(247, 114, 36, 0.25), inset -1px -1px 0 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 涨跌语义卡片（由数据正负决定，与位置顺序无关）：涨/增长 → 红 */
+.stat-card--up {
+  background: radial-gradient(circle at 0% 0%, rgba(255, 167, 148, 0.18) 0%, rgba(255, 243, 240, 0.04) 30%, transparent 55%), #fff !important;
+  box-shadow: inset 1px 1px 0 0 rgba(245, 73, 64, 0.25), inset -1px -1px 0 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 涨跌语义卡片：跌/下降 → 绿 */
+.stat-card--down {
+  background: radial-gradient(circle at 0% 0%, rgba(108, 224, 193, 0.18) 0%, rgba(225, 250, 242, 0.04) 30%, transparent 55%), #fff !important;
+  box-shadow: inset 1px 1px 0 0 rgba(0, 185, 154, 0.25), inset -1px -1px 0 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+.stat-card .ant-statistic-title {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin-bottom: var(--space-sm);
+}
+
+.stat-card .ant-statistic-content {
+  color: var(--color-text-strong);
+  font-size: 24px;
+  font-weight: 500;
+  white-space: nowrap !important;
+}
+
+.stat-card .ant-statistic-content-prefix {
+  color: inherit;
+  margin-right: var(--space-sm);
+}
+
+.stat-card .ant-statistic-content-suffix {
+  margin-left: var(--space-xs);
+}
+
+.stat-card .ant-card-body {
+  min-height: 70px;
+}
+
+/* 统计卡片图标底色（金/绿/蓝/橙红四色） */
+.stat-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-card__icon--primary { background: rgba(214, 142, 16, 0.12); color: var(--color-primary-6); }
+.stat-card__icon--success { background: rgba(0, 185, 154, 0.12); color: var(--color-success-6); }
+.stat-card__icon--blue { background: rgba(41, 108, 209, 0.12); color: var(--color-secondary-6); }
+.stat-card__icon--rise { background: rgba(245, 73, 64, 0.12); color: var(--color-error-6); }
+.stat-card__icon--warning { background: rgba(247, 114, 36, 0.12); color: var(--color-warning-6); }
+/* 涨跌语义图标：涨/增长 → 红；跌/下降 → 绿 */
+.stat-card__icon--up { background: rgba(245, 73, 64, 0.12); color: var(--color-rise); }
+.stat-card__icon--down { background: rgba(0, 185, 154, 0.12); color: var(--color-fall); }
+
+/* ── 同行卡片等高布局（内容溢出时内部滚动） ── */
+.row-align-stretch {
+  display: flex !important;
+  flex-wrap: wrap;
+}
+
+.row-align-stretch > .ant-col {
+  display: flex;
+}
+
+.row-align-stretch .ant-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.row-align-stretch .ant-card-body {
+  flex: 1 1 auto;
+  overflow: auto;
+}
+
+/* 去除 Row 两侧边缘 gutter padding，仅列间保留间距 */
+.row-no-edge-gutter {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.row-no-edge-gutter > .ant-col:first-child { padding-left: 0 !important; }
+.row-no-edge-gutter > .ant-col:last-child { padding-right: 0 !important; }
+
+/* ── 语义涨跌标签（填色型，无边框；A股惯例 涨红跌绿） ── */
+body .ant-tag.tag-rise,
+body .ant-tag.tag-rise:not(.tag-clickable):hover {
+  color: var(--color-rise) !important;
+  background: var(--color-error-1) !important;
+  border: 1px solid transparent !important;
+}
+
+body .ant-tag.tag-fall,
+body .ant-tag.tag-fall:not(.tag-clickable):hover {
+  color: var(--color-fall) !important;
+  background: var(--color-success-1) !important;
+  border: 1px solid transparent !important;
+}
+
+/* ── 涨跌数值文字（仅看正负，无例外） ── */
+.data-rise { color: var(--color-rise) !important; }
+.data-fall { color: var(--color-fall) !important; }
+
+/* ── 卡片阶梯入场动画 ── */
+.oula-card-enter {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: oulaCardEnter 0.3s ease-out forwards;
+}
+
+.oula-card-enter:nth-child(2) { animation-delay: 0.05s; }
+.oula-card-enter:nth-child(3) { animation-delay: 0.1s; }
+.oula-card-enter:nth-child(4) { animation-delay: 0.15s; }
+.oula-card-enter:nth-child(5) { animation-delay: 0.2s; }
+.oula-card-enter:nth-child(6) { animation-delay: 0.25s; }
+
+@keyframes oulaCardEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── 可点击卡片 hover 微上浮 ── */
+.clickable-card {
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.clickable-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.clickable-card:active {
+  transform: translateY(0);
+  transition-duration: 0.1s;
+}
+
+/* ── Tag 线框优先：antd v6 的 <Tag color> 默认渲染为 filled，强制打回线框（加 .tag-filled 才填色） ── */
+/* 排除 tag-rise / tag-fall（涨跌标签自带填色背景） */
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering) {
+  background: transparent !important;
+  border-style: solid !important;
+  border-color: var(--tag-default-border, rgba(0, 0, 0, 0.15)) !important;
+}
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-success,
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-green { border-color: var(--tag-success-border, #00b99a) !important; color: var(--tag-success-text, #00b99a) !important; }
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-error,
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-red { border-color: var(--tag-error-border, #f54940) !important; color: var(--tag-error-text, #f54940) !important; }
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-warning,
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-orange { border-color: var(--tag-warning-border, #f77224) !important; color: var(--tag-warning-text, #f77224) !important; }
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-processing,
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-blue { border-color: var(--tag-blue-border, #296cd1) !important; color: var(--tag-blue-text, #296cd1) !important; }
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-gold { border-color: var(--tag-gold-border, #d48806) !important; color: var(--tag-gold-text, #d48806) !important; }
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-cyan { border-color: var(--tag-cyan-border, #13c2c2) !important; color: var(--tag-cyan-text, #13c2c2) !important; }
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-magenta { border-color: var(--tag-magenta-border, #eb2f96) !important; color: var(--tag-magenta-text, #eb2f96) !important; }
+.ant-tag.ant-tag-filled:not(.tag-filled):not(.tag-rise):not(.tag-fall):not(.tag-hovering).ant-tag-purple { border-color: var(--tag-purple-border, #722ed1) !important; color: var(--tag-purple-text, #722ed1) !important; }
+
+/* ── Tag 填色型覆盖 Antd v6 CSS-in-JS（body 前缀提升特异性） ── */
+body .tag-filled.ant-tag-success { background: var(--tag-success-bg, #e1faf2) !important; border-color: transparent !important; color: var(--tag-success-text, #00b99a) !important; }
+body .tag-filled.ant-tag-error { background: var(--tag-error-bg, #fff3f0) !important; border-color: transparent !important; color: var(--tag-error-text, #f54940) !important; }
+body .tag-filled.ant-tag-warning { background: var(--tag-warning-bg, #fff8f0) !important; border-color: transparent !important; color: var(--tag-warning-text, #f77224) !important; }
+body .tag-filled.ant-tag-processing { background: var(--tag-blue-bg, #eff8ff) !important; border-color: transparent !important; color: var(--tag-blue-text, #296cd1) !important; }
+body .tag-filled.ant-tag-gold { background: var(--tag-gold-bg, #fffbe6) !important; border-color: transparent !important; color: var(--tag-gold-text, #d48806) !important; }
+body .tag-filled.ant-tag-cyan { background: var(--tag-cyan-bg, #e6fffb) !important; border-color: transparent !important; color: var(--tag-cyan-text, #13c2c2) !important; }
+body .tag-filled.ant-tag-magenta { background: var(--tag-magenta-bg, #fff0f6) !important; border-color: transparent !important; color: var(--tag-magenta-text, #eb2f96) !important; }
+body .tag-filled.ant-tag-purple { background: var(--tag-purple-bg, #f9f0ff) !important; border-color: transparent !important; color: var(--tag-purple-text, #722ed1) !important; }
+
+/* ── range-tabs 时间范围页签 ── */
+
+/* ── 筛选卡片 ── */
+.filter-card .ant-card-body {
+  padding: var(--space-lg, 20px) var(--space-xl, 24px);
+}
+
+.filter-form {
+  row-gap: var(--space-md, 12px) !important;
+}
+
+.filter-form .ant-form-item {
+  margin-bottom: 0 !important;
+}
+
+/* ── range-tabs 时间范围页签 ── */
+.range-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.range-tab {
+  height: 18px;
+  line-height: 18px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--color-text-muted, #8c8c8c);
+  background: #F5F5F5;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.range-tab:hover {
+  color: var(--color-text, #595959);
+}
+
+.range-tab-active {
+  background: var(--gradient-primary-4, linear-gradient(135deg, #FCF0D2, #F5E2C3)) !important;
+  color: var(--color-primary-8, #8a4e00) !important;
+  font-weight: 500;
+}
+
+/* ── button-tabs 按钮页签 ── */
+.button-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.button-tab {
+  height: 24px;
+  line-height: 24px;
+  padding: 0 12px;
+  font-size: 12px;
+  color: var(--color-text-muted, #8c8c8c);
+  background: #F5F5F5;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.button-tab:hover {
+  color: var(--color-text, #595959);
+}
+
+.button-tab-active {
+  background: var(--gradient-primary-4, linear-gradient(135deg, #FCF0D2, #F5E2C3)) !important;
+  color: var(--color-primary-7, #b06b04) !important;
+  font-weight: 500;
+}
+
+.button-tabs-lg .button-tab {
+  height: 32px;
+  line-height: 32px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.button-tab-icon {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+/* ── 响应式 ── */
+@media (max-width: 768px) {
+  .oula-page-container { padding: var(--space-md); }
+  .oula-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .oula-page-header__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

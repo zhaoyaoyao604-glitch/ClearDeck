@@ -1,0 +1,157 @@
+/**
+ * 页面结构工具类
+ * 提供标准页面布局 class，配合 RULES.md 使用
+ * 引入方式：import '@nfjj/theme-antd_v6/src/page-styles.css';
+ */
+
+/* ── 页面容器 ── */
+.page-container {
+  padding: var(--content-padding, 24px);
+  background: var(--color-bg-page, #fafafa);
+  min-height: calc(100vh - var(--header-height, 64px));
+}
+
+.page-container--compact {
+  padding: var(--space-base, 16px);
+}
+
+/* ── 页面卡片 ── */
+.page-card {
+  background: var(--color-bg-card, #ffffff);
+  border-radius: var(--radius-card, 8px);
+  box-shadow: var(--shadow-card, 0 8px 24px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.04));
+  padding: var(--space-xl, 24px);
+}
+
+.page-card + .page-card {
+  margin-top: var(--space-base, 16px);
+}
+
+/* ── 筛选区 ── */
+.filter-section {
+  background: var(--color-bg-card, #ffffff);
+  border-radius: var(--radius-card, 8px);
+  padding: var(--space-base, 16px) var(--space-xl, 24px);
+  margin-bottom: var(--space-base, 16px);
+}
+
+/* ── 页面标题区 ── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xl, 24px);
+}
+
+.page-header__title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text-strong, #262626);
+  line-height: 28px;
+}
+
+.page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm, 8px);
+}
+
+/* ── 表格区域 ── */
+.table-section {
+  background: var(--color-bg-card, #ffffff);
+  border-radius: var(--radius-card, 8px);
+  padding: var(--space-base, 16px) var(--space-xl, 24px);
+}
+
+.table-section__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-base, 16px);
+}
+
+/* ── 间距工具类 ── */
+.mt-xs { margin-top: var(--space-xs, 4px); }
+.mt-sm { margin-top: var(--space-sm, 8px); }
+.mt-md { margin-top: var(--space-md, 12px); }
+.mt-base { margin-top: var(--space-base, 16px); }
+.mt-lg { margin-top: var(--space-lg, 20px); }
+.mt-xl { margin-top: var(--space-xl, 24px); }
+.mt-2xl { margin-top: var(--space-2xl, 32px); }
+
+.mb-xs { margin-bottom: var(--space-xs, 4px); }
+.mb-sm { margin-bottom: var(--space-sm, 8px); }
+.mb-md { margin-bottom: var(--space-md, 12px); }
+.mb-base { margin-bottom: var(--space-base, 16px); }
+.mb-lg { margin-bottom: var(--space-lg, 20px); }
+.mb-xl { margin-bottom: var(--space-xl, 24px); }
+.mb-2xl { margin-bottom: var(--space-2xl, 32px); }
+
+.gap-xs { gap: var(--space-xs, 4px); }
+.gap-sm { gap: var(--space-sm, 8px); }
+.gap-md { gap: var(--space-md, 12px); }
+.gap-base { gap: var(--space-base, 16px); }
+.gap-lg { gap: var(--space-lg, 20px); }
+.gap-xl { gap: var(--space-xl, 24px); }
+
+/* ── 文本工具类 ── */
+.text-strong { color: var(--color-text-strong, #262626); }
+.text-default { color: var(--color-text, #595959); }
+.text-muted { color: var(--color-text-muted, #8c8c8c); }
+.text-rise { color: var(--color-rise, #F54940); }
+.text-fall { color: var(--color-fall, #00B99A); }
+
+/* ── 金融数据展示 ── */
+.data-value {
+  font-family: "DIN Alternate", "Roboto Mono", "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-value--rise {
+  color: var(--color-rise, #F54940);
+}
+
+.data-value--fall {
+  color: var(--color-fall, #00B99A);
+}
+
+.data-value--lg {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* ── 空状态 ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4xl, 48px) var(--space-xl, 24px);
+}
+
+.empty-state__icon {
+  width: 120px;
+  height: 120px;
+  margin-bottom: var(--space-base, 16px);
+}
+
+.empty-state__text {
+  font-size: 14px;
+  color: var(--color-text-muted, #8c8c8c);
+}
+
+/* ── 响应式断点 ── */
+@media (max-width: 1440px) {
+  .page-container {
+    padding: var(--space-base, 16px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .page-container {
+    padding: var(--space-md, 12px);
+  }
+  .page-card {
+    padding: var(--space-base, 16px);
+  }
+}

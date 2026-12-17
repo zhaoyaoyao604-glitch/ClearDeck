@@ -1,0 +1,70 @@
+/**
+ * 全局基础样式
+ * 字体栈、滚动条、页面背景等全局约定
+ * 注意：此文件应在入口处引入一次
+ */
+
+/* ── 字体栈 ── */
+body {
+  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.5714;
+  color: var(--neutral-dark, #262626);
+  background: var(--color-bg-page, #fafafa);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 数字等宽字体（金融数据场景） */
+.font-number,
+[data-number] {
+  font-family: "DIN Alternate", "Roboto Mono", "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 滚动条（Webkit） ── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c2c2c2;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+/* ── 选中色 ── */
+::selection {
+  background: var(--color-primary-2, #ffeeb5);
+  color: var(--neutral-dark, #262626);
+}
+
+/* ── 链接基础 ── */
+a {
+  color: var(--color-primary-6, #d68e10);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-5, #e3a934);
+}
+
+/* ── 全局过渡 ── */
+* {
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+
+/* 移除 input/button 默认 transition 覆盖问题 */
+input, button, select, textarea {
+  transition: none;
+}
