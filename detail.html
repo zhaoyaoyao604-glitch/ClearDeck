@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="宣传材料审核 · 材料详情">
+  <title>宣传材料审核 · 材料详情</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./vendor/theme-variables.css?v=2">
+  <link rel="stylesheet" href="./vendor/theme-variables-ext.css">
+  <link rel="stylesheet" href="./vendor/theme-override.css?v=2">
+  <link rel="stylesheet" href="./vendor/theme-global.css">
+  <link rel="stylesheet" href="./vendor/theme-page-styles.css">
+  <link rel="stylesheet" href="./vendor/oula-patterns.css">
+  <link rel="stylesheet" href="./vendor/antd.min.css">
+  <link rel="stylesheet" href="./styles.css" id="page-styles">
+</head>
+<body>
+  <div id="root"></div>
+  <script>window.__CLEARDECK_PAGE__ = 'detail';</script>
+  <script src="./vendor/react.production.min.js"></script>
+  <script src="./vendor/react-dom.production.min.js"></script>
+  <script src="./vendor/dayjs.min.js"></script>
+  <script src="./vendor/antd.min.js"></script>
+  <script src="./vendor/icons.min.js"></script>
+  <script src="./vendor/echarts.min.js"></script>
+  <script src="./vendor/oula-echarts-theme.js"></script>
+  <script src="./vendor/babel-standalone.min.js"></script>
+  <script type="text/babel" src="./app.jsx"></script>
+  <script>
+    // 延迟复用同一份修复样式，避免 Antd 运行时注入覆盖及双层规则不一致。
+    setTimeout(function () {
+      var s = document.createElement('link');
+      s.id = 'antd6-final-fixes';
+      s.rel = 'stylesheet';
+      s.href = './styles.css';
+      document.head.appendChild(s);
+    }, 300);
+  </script>
+</body>
+</html>
